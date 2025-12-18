@@ -1,0 +1,19 @@
+.floating-card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    left: -30%;
+    top: -10%;
+    width: 70%;
+    height: 200%;
+    background: linear-gradient(120deg, rgba(122,92,255,0.12), rgba(56,229,169,0.08));
+    transform: rotate(-20deg);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+}

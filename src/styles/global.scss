@@ -1,0 +1,100 @@
+@use "./variables.scss";
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  background: linear-gradient(
+    180deg,
+    #2b5876 0%,     /* soft winter blue */
+    #4e9fd1 50%,    /* sky blue */
+    #a8d8ff 100%    /* bright festive bottom */
+  );
+  color: var(--text-main);
+}
+
+/* Soft festive snow texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255,255,255,0.25) 1px,
+    transparent 1px
+  );
+  background-size: 50px 50px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Headings */
+.h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+}
+
+.h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.22),
+    rgba(255,255,255,0.12)
+  );
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* Layout helpers */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* ❄️ Snow effect */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: blur(0.6px);
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}

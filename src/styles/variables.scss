@@ -1,0 +1,27 @@
+:root {
+  /* Backgrounds */
+  --bg-main: linear-gradient(180deg, #0b1c2d 0%, #122b3f 100%);
+  --bg-snow: rgba(255, 255, 255, 0.08);
+
+  /* Christmas Colors */
+  --santa-red: #e63946;
+  --pine-green: #1f7a63;
+  --gold: #f4d35e;
+  --snow-white: #f8f9fa;
+
+  /* Text */
+  --text-main: #ffffff;
+  --text-muted: #cfd8dc;
+
+  /* Status */
+  --success: #2ec4b6;
+  --danger: #ef476f;
+
+  /* Shadows */
+  --soft-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+}

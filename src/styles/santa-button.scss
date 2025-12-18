@@ -1,0 +1,29 @@
+.santa-btn {
+  position: relative;
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--santa-red), var(--pine-green));
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.santa-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.36);
+}
+
+.santa-btn::after {
+  content: "🎁";
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  font-size: 18px;
+  transform: translate(0, 0);
+}

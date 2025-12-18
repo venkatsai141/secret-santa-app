@@ -1,0 +1,2521 @@
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\assets -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\routes -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\services -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\store -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\utils -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\App.css -----
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\App.jsx -----
+import AppRoutes from "./routes/AppRoutes";
+import { Toaster } from "react-hot-toast";
+
+export default function App() {
+  return (
+    <>
+      <Toaster position="top-right" />
+      <AppRoutes />
+    </>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\index.css -----
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\main.jsx -----
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import "./styles/global.scss";
+import "./styles/santa-button.scss";
+import "./styles/santa-input.scss";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>
+);
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\project_dump.txt -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\assets\animations -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\assets\icons -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\assets\images -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\assets\react.svg -----
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\animations -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\layout -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\animations\PageTransition.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\animations\Snow.jsx -----
+import React from "react";
+
+/**
+ * Cinematic snow - reduced count, slow, soft.
+ * Renders simple snowflakes (emoji) positioned randomly.
+ */
+
+export default function Snow() {
+  const flakes = new Array(18).fill(0); // reduced count for subtlety
+
+  return (
+    <div className="snow" aria-hidden>
+      {flakes.map((_, i) => (
+        <span
+          key={i}
+          className="snowflake"
+          style={{
+            left: `${Math.random() * 100}vw`,
+            animationDuration: `${12 + Math.random() * 12}s`,
+            fontSize: `${10 + Math.random() * 10}px`,
+            opacity: 0.35 + Math.random() * 0.45,
+            pointerEvents: "none",   // ✅ THIS IS THE FIX
+
+          }}
+        >
+          ❄
+        </span>
+      ))}
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\layout\Navbar.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\layout\ProtectedLayout.jsx -----
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuthStore } from "../../store/auth.store";
+
+export default function ProtectedLayout({ allowedRole }) {
+  const { token, role } = useAuthStore();
+
+  // ✅ 1. If no token → redirect to login
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // ✅ 2. If role is restricted and user doesn't match → redirect
+  if (allowedRole && role !== allowedRole) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // ✅ 3. Otherwise allow access
+  return <Outlet />;
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\layout\Sidebar.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\AnimatedButton.jsx -----
+import { motion } from "framer-motion";
+
+export default function AnimatedButton({ children, onClick, type = "button", className = "", disabled }) {
+  return (
+    <motion.button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={`animated-btn ${className}`}
+      whileHover={{ scale: 1.03, y: -3 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 400, damping: 22 }}
+    >
+      <span className="btn-glow" />
+      {children}
+    </motion.button>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\Button.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\FancyInput.jsx -----
+import { motion } from "framer-motion";
+
+export default function FancyInput({ label, value, onChange, type = "text", id }) {
+  return (
+    <div className="fancy-input">
+      <input id={id} type={type} value={value} onChange={onChange} autoComplete="off" />
+      <label htmlFor={id}>{label}</label>
+      <motion.span className="focus-ring" layoutId="focusRing" />
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\FloatingCard.jsx -----
+export default function FloatingCard({ children, className }) {
+  return (
+    <div className={`floating-card glass ${className || ""}`}>
+      {children}
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\Input.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\Loader.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\components\ui\Modal.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\auth -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\dashboard -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\errors -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\group -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\participation -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\auth\Login.jsx -----
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
+import { loginUser } from "../../services/auth.service";
+import { useAuthStore } from "../../store/auth.store";
+import Snow from "../../components/animations/Snow";
+
+export default function Login() {
+  const navigate = useNavigate();
+  const login = useAuthStore((s) => s.login);
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      const data = await loginUser({ email, password });
+      login(data.token, data.role);
+      toast.success("🎅 Welcome to the Workshop!");
+      navigate(data.role === "ADMIN" ? "/admin" : "/user");
+    } catch {
+      toast.error("❌ Invalid credentials");
+    }
+  };
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        width: "100%",
+        position: "relative",
+      }}
+      className="center"
+    >
+      {/* ❄️ Snow stays */}
+      <Snow />
+
+      {/* ✅ PERFECTLY CENTERED LOGIN CARD */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "520px",
+          zIndex: 3,
+        }}
+      >
+        <h1 className="h1" style={{ textAlign: "center", fontSize: 42 }}>
+          🎄 Secret Santa
+        </h1>
+
+        <p
+          style={{
+            textAlign: "center",
+            opacity: 0.9,
+            marginBottom: 36,
+            fontSize: 18,
+            color: "white",
+          }}
+        >
+          Enter the magic workshop
+        </p>
+
+        <form onSubmit={handleLogin} className="col">
+          <input
+            className="santa-input"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <input
+            className="santa-input"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <motion.button
+            className="santa-btn"
+            type="submit"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.96 }}
+            style={{ marginTop: 12 }}
+          >
+            Enter the Workshop 🎁
+          </motion.button>
+        </form>
+
+        <p style={{ marginTop: 26, textAlign: "center", fontSize: 16 }}>
+          New here? <a href="/register">Create your Santa account</a>
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\auth\Register.jsx -----
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
+import { registerUser } from "../../services/auth.service";
+import Snow from "../../components/animations/Snow";
+
+export default function Register() {
+  const navigate = useNavigate();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    try {
+      await registerUser({ name, email, password });
+      toast.success("🎉 Account created successfully!");
+      navigate("/login");
+    } catch {
+      toast.error("❌ Registration failed");
+    }
+  };
+
+  return (
+    <div
+      className="center"
+      style={{
+        minHeight: "100vh",
+        width: "100%",
+        position: "relative",
+      }}
+    >
+      {/* ❄️ Snow Effect */}
+      <Snow />
+
+      {/* ✅ PERFECTLY CENTERED REGISTER CARD */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "540px",
+          zIndex: 3,
+        }}
+      >
+        <h1 className="h1" style={{ textAlign: "center", fontSize: 42 }}>
+          🎁 Join Secret Santa
+        </h1>
+
+        <p
+          style={{
+            textAlign: "center",
+            opacity: 0.9,
+            marginBottom: 36,
+            fontSize: 18,
+            color: "white",
+          }}
+        >
+          Create your magical account
+        </p>
+
+        <form onSubmit={handleRegister} className="col">
+          <input
+            className="santa-input"
+            placeholder="Full Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+
+          <input
+            className="santa-input"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <input
+            className="santa-input"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <motion.button
+            className="santa-btn"
+            type="submit"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.96 }}
+            style={{ marginTop: 12 }}
+          >
+            Create Santa Account 🎅
+          </motion.button>
+        </form>
+
+        <p style={{ marginTop: 26, textAlign: "center", fontSize: 16 }}>
+          Already have an account? <a href="/login">Login here</a>
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\dashboard\AdminDashboard.jsx -----
+// src/pages/dashboard/AdminDashboard.jsx
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
+import { useAuthStore } from "../../store/auth.store";
+import { useGroupStore } from "../../store/group.store";
+
+import * as adminService from "../../services/admin.service";
+
+import Snow from "../../components/animations/Snow";
+
+/* ✅ Animations */
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.12 } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0 },
+};
+
+export default function AdminDashboard() {
+  const navigate = useNavigate();
+  const logout = useAuthStore((s) => s.logout);
+
+  const {
+    groups,
+    activeGroupId,
+    setGroups,
+    setActiveGroup,
+    clearGroup,
+  } = useGroupStore();
+
+  const activeGroup = groups.find((g) => g._id === activeGroupId);
+
+  const [loading, setLoading] = useState(false);
+
+  /* ✅ ALWAYS FETCH GROUPS FROM BACKEND */
+  useEffect(() => {
+    async function loadGroups() {
+      try {
+        const data = await adminService.getMyGroupsAdmin();
+
+        console.log("✅ ADMIN GROUPS FROM BACKEND:", data);
+
+        if (Array.isArray(data) && data.length > 0) {
+          const firstId = data[0]._id || data[0].id;
+
+          setGroups(data);
+          setActiveGroup(firstId);
+
+          console.log("✅ ACTIVE GROUP SET TO:", firstId);
+        } else {
+          console.warn("⚠️ Admin has no groups");
+        }
+      } catch (err) {
+        console.error("❌ Failed to fetch admin groups:", err.message);
+      }
+    }
+
+    loadGroups();
+  }, [setGroups, setActiveGroup]);
+
+  /* ✅ LOGOUT */
+  const handleLogout = () => {
+    logout();
+    clearGroup();
+    navigate("/login");
+  };
+
+  /* ✅ SHUFFLE */
+  const handleShuffle = async () => {
+    console.log("✅ SHUFFLE CLICKED WITH GROUP:", activeGroupId);
+
+    if (!activeGroupId) {
+      alert("Select a group first");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await adminService.shuffleGroup(activeGroupId);
+      alert(res.message || "Shuffle completed ✅");
+    } catch (err) {
+      alert(err.message || "Shuffle failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="center" style={{ minHeight: "100vh", position: "relative" }}>
+      {/* ✅ Snow NEVER blocks clicks */}
+      <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 1 }}>
+        <Snow />
+      </div>
+
+      <motion.div
+        className="glass"
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4 }}
+        style={{
+          width: "100%",
+          maxWidth: "1200px",
+          padding: "60px",
+          zIndex: 10,
+          position: "relative",
+        }}
+      >
+        {/* ✅ HEADER */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            marginBottom: 30,
+          }}
+        >
+          <div>
+            <h1 style={{ fontSize: 42 }}>👑 Admin Dashboard</h1>
+            <p style={{ opacity: 0.85, marginTop: 6 }}>
+              Shuffle and monitor gift status 🎄
+            </p>
+          </div>
+
+          <button className="santa-btn" onClick={handleLogout}>
+            🚪 Logout
+          </button>
+        </div>
+
+        {/* ✅ GROUP SELECT */}
+        {groups.length > 0 && (
+          <div style={{ marginBottom: 40 }}>
+            <p style={{ fontSize: 14, opacity: 0.8 }}>Active Group</p>
+            <select
+              value={activeGroupId ?? ""}
+              onChange={(e) => setActiveGroup(e.target.value)}
+              style={{
+                padding: "10px 14px",
+                borderRadius: 12,
+                minWidth: 260,
+              }}
+            >
+              {groups.map((g) => {
+                const id = g._id || g.id;
+                return (
+                  <option key={id} value={id}>
+                    {g.name} — {g.joinCode}
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+        )}
+
+        {/* ✅ ACTION CARDS */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30 }}
+        >
+          {/* ✅ SHUFFLE GROUP */}
+          <motion.div
+            variants={cardVariants}
+            className="glass"
+            style={{
+              padding: 40,
+              textAlign: "center",
+              cursor: activeGroupId ? "pointer" : "not-allowed",
+              opacity: activeGroupId ? 1 : 0.5,
+            }}
+            onClick={() => {
+              if (activeGroupId && !loading) handleShuffle();
+            }}
+          >
+            <div style={{ fontSize: 48, marginBottom: 16 }}>🔀</div>
+            <h3>{loading ? "Shuffling..." : "Shuffle Group"}</h3>
+          </motion.div>
+
+          {/* ✅ GIFT STATUS */}
+          <motion.div
+            variants={cardVariants}
+            className="glass"
+            style={{
+              padding: 40,
+              textAlign: "center",
+              cursor: activeGroupId ? "pointer" : "not-allowed",
+              opacity: activeGroupId ? 1 : 0.5,
+            }}
+            onClick={() => {
+              if (!activeGroupId) return alert("Select a group");
+              navigate("/admin-gift-status");
+            }}
+          >
+            <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
+            <h3>View Gift Status</h3>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\dashboard\UserDashboard.jsx -----
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
+import { useAuthStore } from "../../store/auth.store";
+import { useGroupStore } from "../../store/group.store";
+import * as userService from "../../services/user.service";
+
+import Snow from "../../components/animations/Snow";
+
+/* ✅ Animations */
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  show: { opacity: 1, y: 0, scale: 1 },
+};
+
+export default function UserDashboard() {
+  const navigate = useNavigate();
+  const logout = useAuthStore((s) => s.logout);
+
+  const {
+    groups,
+    activeGroupId,
+    setGroups,
+    setActiveGroup,
+    clearGroup,
+  } = useGroupStore();
+
+  const activeGroup = groups.find((g) => g._id === activeGroupId);
+  const hasGroup = groups.length > 0;
+
+  /* ✅ ✅ ✅ ALWAYS LOAD GROUPS FROM BACKEND ON DASHBOARD LOAD */
+  useEffect(() => {
+    let mounted = true;
+
+    (async () => {
+      try {
+        const data = await userService.getMyGroups();
+        if (!mounted) return;
+
+        if (Array.isArray(data)) {
+          setGroups(data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch groups:", err?.message || err);
+      }
+    })();
+
+    return () => {
+      mounted = false;
+    };
+  }, [setGroups]);
+
+  const handleLogout = () => {
+    logout();
+    clearGroup();
+    navigate("/login");
+  };
+
+  return (
+    <div className="center" style={{ minHeight: "100vh", position: "relative" }}>
+      ❄️ <Snow />
+
+      <motion.div
+        className="glass"
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        style={{
+          width: "100%",
+          maxWidth: "1300px",
+          padding: "64px",
+          zIndex: 3,
+        }}
+      >
+        {/* ✅ HEADER */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 30,
+            flexWrap: "wrap",
+            gap: 20,
+          }}
+        >
+          <div>
+            <h1 className="h1" style={{ fontSize: 46 }}>
+              🎁 Secret Santa Dashboard
+            </h1>
+            <p style={{ opacity: 0.85 }}>Multi-Group Control Center ✨</p>
+          </div>
+
+          <div style={{ display: "flex", gap: 12 }}>
+            <motion.button
+              onClick={() => navigate("/create-group")}
+              className="santa-btn"
+              whileHover={{ scale: 1.05 }}
+            >
+              🎄 Create
+            </motion.button>
+
+            <motion.button
+              onClick={() => navigate("/join-group")}
+              className="santa-btn"
+              whileHover={{ scale: 1.05 }}
+            >
+              🔑 Join
+            </motion.button>
+
+            <motion.button
+              onClick={handleLogout}
+              className="santa-btn"
+              whileHover={{ scale: 1.05 }}
+            >
+              🚪 Logout
+            </motion.button>
+          </div>
+        </div>
+
+        {/* ✅ GROUP SELECTOR */}
+        {hasGroup && (
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            style={{
+              background:
+                "linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1))",
+              padding: "22px 26px",
+              borderRadius: 18,
+              marginBottom: 40,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 16,
+            }}
+          >
+            <div>
+              <p style={{ fontSize: 13, opacity: 0.8 }}>Active Group</p>
+
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span style={{ fontSize: 22 }}>🎄</span>
+
+                <select
+                  className="santa-input"
+                  value={activeGroupId}
+                  onChange={(e) => setActiveGroup(e.target.value)}
+                >
+                  {groups.map((g) => (
+                    <option key={g._id} value={g._id}>
+                      {g.name} — {g.joinCode}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {activeGroup && (
+              <div style={{ display: "flex", gap: 26 }}>
+                <Stat title="🎄 Group" value={activeGroup.name} />
+                <Stat title="🔑 Code" value={activeGroup.joinCode} />
+                <Stat title="🎅 Role" value="Participant" />
+              </div>
+            )}
+          </motion.div>
+        )}
+
+        {/* ✅ ACTION GRID */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: 34,
+          }}
+        >
+          {!hasGroup && (
+            <>
+              <ActionCard
+                title="Create Group"
+                icon="🎄"
+                onClick={() => navigate("/create-group")}
+              />
+              <ActionCard
+                title="Join Group"
+                icon="🔑"
+                onClick={() => navigate("/join-group")}
+              />
+            </>
+          )}
+
+          {activeGroup && (
+            <>
+              <ActionCard
+                title="Submit Address"
+                icon="🏠"
+                onClick={() => navigate("/submit-address")}
+              />
+              <ActionCard
+                title="Set Wish"
+                icon="🎁"
+                onClick={() => navigate("/set-wish")}
+              />
+              <ActionCard
+                title="My Assignment"
+                icon="🎅"
+                onClick={() => navigate("/my-assignment")}
+              />
+              <ActionCard
+                title="Mark Gift Sent"
+                icon="✅"
+                onClick={() => navigate("/acknowledge-gift")}
+              />
+            </>
+          )}
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ✅ STAT */
+function Stat({ title, value }) {
+  return (
+    <div>
+      <p style={{ fontSize: 13, opacity: 0.8 }}>{title}</p>
+      <p style={{ fontSize: 18, fontWeight: 700, letterSpacing: 1 }}>
+        {value}
+      </p>
+    </div>
+  );
+}
+
+/* ✅ PREMIUM ACTION CARD */
+function ActionCard({ title, icon, onClick }) {
+  return (
+    <motion.div
+      variants={cardVariants}
+      whileHover={{
+        scale: 1.1,
+        boxShadow: "0 0 32px rgba(255, 215, 0, 0.6)",
+      }}
+      whileTap={{ scale: 0.95 }}
+      onClick={onClick}
+      style={{
+        background:
+          "linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08))",
+        borderRadius: 26,
+        padding: "44px 20px",
+        cursor: "pointer",
+        textAlign: "center",
+        boxShadow: "0 25px 55px rgba(0,0,0,0.35)",
+        backdropFilter: "blur(12px)",
+        border: "1px solid rgba(255,255,255,0.25)",
+      }}
+    >
+      <motion.div
+        animate={{ y: [0, -6, 0] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+        style={{ fontSize: 46, marginBottom: 16 }}
+      >
+        {icon}
+      </motion.div>
+
+      <h3 style={{ fontSize: 18, fontWeight: 700 }}>{title}</h3>
+    </motion.div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\errors\NotFound.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\errors\Unauthorized.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\group\CreateGroup.jsx -----
+// src/pages/group/CreateGroup.jsx
+import { useState } from "react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+import * as groupService from "../../services/group.service";
+import { useGroupStore } from "../../store/group.store";
+import Snow from "../../components/animations/Snow";
+
+export default function CreateGroup() {
+  const addGroup = useGroupStore((s) => s.addGroup);
+  const navigate = useNavigate();
+
+  const [groupName, setGroupName] = useState("");
+  const [createdGroup, setCreatedGroup] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleCreateGroup = async (e) => {
+    e.preventDefault();
+
+    const nameTrimmed = groupName.trim();
+    if (!nameTrimmed) {
+      toast.error("Group name is required");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      // IMPORTANT: pass plain string (not an object)
+      const data = await groupService.createGroup(nameTrimmed);
+
+      // Backend returns { groupId, joinCode }
+      const groupObj = {
+        _id: data.groupId,
+        name: nameTrimmed,
+        joinCode: data.joinCode,
+      };
+
+      // add to store (makes it active)
+      addGroup(groupObj);
+
+      setCreatedGroup(data);
+
+      toast.success("🎄 Group created successfully!");
+
+      // navigate to dashboard so user sees newly created group
+      navigate("/dashboard");
+    } catch (err) {
+      // show backend message when available
+      const msg =
+        err?.message ||
+        (err?.response && err.response.data && err.response.data.message) ||
+        "❌ Failed to create group";
+      toast.error(msg);
+      console.error("create group error:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="center" style={{ minHeight: "100vh", position: "relative" }}>
+      <Snow />
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "560px",
+          zIndex: 3,
+          textAlign: "center",
+        }}
+      >
+        <h1 className="h1" style={{ fontSize: 40 }}>
+          🎄 Create Your Secret Santa Group
+        </h1>
+
+        <p style={{ marginTop: 10, marginBottom: 32, fontSize: 18 }}>
+          Start your magical gift exchange
+        </p>
+
+        {!createdGroup && (
+          <form onSubmit={handleCreateGroup} className="col">
+            <input
+              className="santa-input"
+              placeholder="Enter Group Name"
+              value={groupName}
+              onChange={(e) => setGroupName(e.target.value)}
+            />
+
+            <motion.button
+              className="santa-btn"
+              type="submit"
+              disabled={loading}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.96 }}
+            >
+              {loading ? "Creating..." : "Create Group 🎁"}
+            </motion.button>
+          </form>
+        )}
+
+        {createdGroup && (
+          <div style={{ marginTop: 30 }}>
+            <h2 style={{ color: "var(--gold)" }}>🎉 {groupName}</h2>
+            <p style={{ marginTop: 10 }}>Share this join code:</p>
+
+            <div
+              style={{
+                background: "rgba(255,255,255,0.2)",
+                padding: "16px 24px",
+                borderRadius: 12,
+                fontSize: 26,
+                fontWeight: 700,
+                letterSpacing: 4,
+                marginTop: 16,
+              }}
+            >
+              {createdGroup.joinCode}
+            </div>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\group\GroupLobby.jsx -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\group\JoinGroup.jsx -----
+// src/pages/group/JoinGroup.jsx
+import { useState } from "react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+import * as groupService from "../../services/group.service";
+import * as userService from "../../services/user.service";
+import { useGroupStore } from "../../store/group.store";
+import Snow from "../../components/animations/Snow";
+
+export default function JoinGroup() {
+  const setGroups = useGroupStore((s) => s.setGroups);
+  const setActiveGroup = useGroupStore((s) => s.setActiveGroup);
+  const navigate = useNavigate();
+
+  const [joinCode, setJoinCode] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleJoinGroup = async (e) => {
+    e.preventDefault();
+
+    const code = joinCode.trim();
+    if (!code) {
+      toast.error("Join code is required");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      // IMPORTANT: pass plain string (not an object)
+      const data = await groupService.joinGroup(code);
+
+      toast.success(data.message || "🎉 Joined group successfully!");
+
+      // Refresh groups from backend (ensures frontend matches server state)
+      try {
+        const groups = await userService.getMyGroups();
+        if (Array.isArray(groups)) {
+          setGroups(groups);
+
+          // auto-select the group that matches the join code (if backend returns joinCode)
+          const matched = groups.find((g) => (g.joinCode || "").toUpperCase() === code.toUpperCase());
+          if (matched) setActiveGroup(matched._id || matched.id);
+        }
+      } catch (err) {
+        // still succeed join, but inform user that we couldn't refresh groups
+        console.warn("Failed to refresh groups after join:", err);
+      }
+
+      // Navigate to dashboard so user sees joined group
+      navigate("/dashboard");
+    } catch (err) {
+      const msg = err?.message || "❌ Failed to join group";
+      toast.error(msg);
+      console.error("joinGroup error:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="center" style={{ minHeight: "100vh", position: "relative" }}>
+      <Snow />
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "520px",
+          zIndex: 3,
+          textAlign: "center",
+        }}
+      >
+        <h1 className="h1" style={{ fontSize: 40 }}>
+          🔑 Join Group
+        </h1>
+
+        <p style={{ marginTop: 10, marginBottom: 32, fontSize: 18 }}>
+          Enter the join code shared by your friend
+        </p>
+
+        <form onSubmit={handleJoinGroup} className="col">
+          <input
+            className="santa-input"
+            placeholder="Enter Join Code"
+            value={joinCode}
+            onChange={(e) => setJoinCode(e.target.value)}
+            style={{ textTransform: "uppercase", letterSpacing: 3 }}
+          />
+
+          <motion.button
+            className="santa-btn"
+            type="submit"
+            disabled={loading}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            {loading ? "Joining..." : "Join Group 🎁"}
+          </motion.button>
+        </form>
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\participation\AcknowledgeGift.jsx -----
+import { useState } from "react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
+import * as userService from "../../services/user.service";
+import { useGroupStore } from "../../store/group.store";
+import Snow from "../../components/animations/Snow";
+
+export default function AcknowledgeGift() {
+  const { groupId } = useGroupStore();
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const handleAcknowledge = async () => {
+    if (!groupId) {
+      toast.error("No group found");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await userService.acknowledgeGift(groupId);
+      toast.success(res.message || "🎉 Gift marked as sent!");
+      setDone(true);
+    } catch (err) {
+      toast.error(err.message || "❌ Failed to mark gift as sent");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="center" style={{ minHeight: "100vh", position: "relative" }}>
+      <Snow />
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "600px",
+          zIndex: 3,
+          textAlign: "center",
+        }}
+      >
+        <h1 className="h1" style={{ fontSize: 40 }}>
+          ✅ Gift Sent Confirmation
+        </h1>
+
+        <p style={{ marginTop: 10, marginBottom: 32, fontSize: 18 }}>
+          Let the system know you’ve sent your gift 🎁
+        </p>
+
+        {!done ? (
+          <motion.button
+            className="santa-btn"
+            onClick={handleAcknowledge}
+            disabled={loading}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            {loading ? "Submitting..." : "Mark Gift as Sent 🎄"}
+          </motion.button>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 style={{ color: "var(--gold)", marginBottom: 12 }}>
+              🎉 Thank You, Santa!
+            </h2>
+            <p>Your gift has been successfully marked as sent.</p>
+          </motion.div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\participation\MyAssignment.jsx -----
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
+import * as userService from "../../services/user.service";
+import { useGroupStore } from "../../store/group.store";
+import Snow from "../../components/animations/Snow";
+
+export default function MyAssignment() {
+  const { groupId } = useGroupStore();
+
+  const [assignment, setAssignment] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!groupId) {
+      toast.error("No group found");
+      setLoading(false);
+      return;
+    }
+
+    const fetchAssignment = async () => {
+      try {
+        const data = await userService.getMyAssignment(groupId);
+        setAssignment(data);
+      } catch (err) {
+        toast.error(err.message || "You are not assigned as Santa");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAssignment();
+  }, [groupId]);
+
+  return (
+    <div
+      className="center"
+      style={{
+        minHeight: "100vh",
+        width: "100%",
+        position: "relative",
+      }}
+    >
+      <Snow />
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "640px",
+          zIndex: 3,
+          textAlign: "center",
+        }}
+      >
+        <h1 className="h1" style={{ fontSize: 40 }}>
+          🎅 My Santa Assignment
+        </h1>
+
+        <p style={{ marginTop: 10, marginBottom: 32, fontSize: 18 }}>
+          This recipient is secret. Only you can see this.
+        </p>
+
+        {loading && <p>Loading assignment...</p>}
+
+        {!loading && assignment && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div
+              style={{
+                background: "rgba(255,255,255,0.2)",
+                padding: "24px",
+                borderRadius: 16,
+                marginBottom: 20,
+              }}
+            >
+              <h3 style={{ color: "var(--gold)", marginBottom: 10 }}>
+                🎁 Recipient’s Wish
+              </h3>
+              <p style={{ fontSize: 18 }}>{assignment.wish}</p>
+            </div>
+
+            <div
+              style={{
+                background: "rgba(255,255,255,0.2)",
+                padding: "24px",
+                borderRadius: 16,
+              }}
+            >
+              <h3 style={{ color: "var(--gold)", marginBottom: 10 }}>
+                🏠 Delivery Address
+              </h3>
+              <p style={{ fontSize: 18 }}>{assignment.address}</p>
+            </div>
+
+            <p style={{ marginTop: 24, fontSize: 14, opacity: 0.85 }}>
+              ⚠️ Recipient name is hidden to maintain secrecy.
+            </p>
+          </motion.div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\participation\SetWish.jsx -----
+import { useState } from "react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
+import * as userService from "../../services/user.service";
+import { useGroupStore } from "../../store/group.store";
+import Snow from "../../components/animations/Snow";
+
+export default function SetWish() {
+  const { groupId } = useGroupStore();
+
+  const [wish, setWish] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmitWish = async (e) => {
+    e.preventDefault();
+
+    if (!wish.trim()) {
+      toast.error("Wish is required");
+      return;
+    }
+
+    if (!groupId) {
+      toast.error("No group found. Join or create a group first.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const res = await userService.setWish(groupId, {
+        wish: wish.trim(),
+      });
+
+      toast.success(res.message || "🎁 Wish submitted successfully!");
+      setSubmitted(true);
+    } catch (err) {
+      toast.error(err.message || "❌ Failed to submit wish");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div
+      className="center"
+      style={{
+        minHeight: "100vh",
+        width: "100%",
+        position: "relative",
+      }}
+    >
+      <Snow />
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="glass"
+        style={{
+          padding: "70px",
+          width: "600px",
+          zIndex: 3,
+          textAlign: "center",
+        }}
+      >
+        <h1 className="h1" style={{ fontSize: 40 }}>
+          🎁 Set Your Wish
+        </h1>
+
+        <p
+          style={{
+            marginTop: 10,
+            marginBottom: 32,
+            fontSize: 18,
+            opacity: 0.9,
+            color: "white",
+          }}
+        >
+          Let your Secret Santa know what you’d love ✨
+        </p>
+
+        {!submitted && (
+          <form onSubmit={handleSubmitWish} className="col">
+            <textarea
+              className="santa-input"
+              placeholder="Enter your wish 😊"
+              value={wish}
+              onChange={(e) => setWish(e.target.value)}
+              required
+              rows={4}
+              style={{ resize: "none" }}
+            />
+
+            <motion.button
+              className="santa-btn"
+              type="submit"
+              disabled={loading}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.96 }}
+              style={{ marginTop: 12 }}
+            >
+              {loading ? "Submitting..." : "Submit Wish 🎄"}
+            </motion.button>
+          </form>
+        )}
+
+        {/* ✅ SUCCESS UI */}
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginTop: 24 }}
+          >
+            <h2 style={{ color: "var(--gold)", marginBottom: 12 }}>
+              🎉 Wish Submitted!
+            </h2>
+            <p style={{ fontSize: 16, opacity: 0.9 }}>
+              Your Secret Santa has been notified ✨
+            </p>
+          </motion.div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\pages\participation\SubmitAddress.jsx -----
+import { useState } from "react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
+import * as userService from "../../services/user.service";
+import { useGroupStore } from "../../store/group.store";
+import Snow from "../../components/animations/Snow";
+
+export default function SubmitAddress() {
+  const { groupId } = useGroupStore(); // ✅ we get the current group
+  const [address, setAddress] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!address.trim()) {
+      toast.error("Address is required");
+      return;
+    }
+
+    if (!groupId) {
+      toast.error("No group selected. Create or join a group first.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const res = await userService.submitAddress(groupId, {
+        address: address.trim(),
+      });
+
+      toast.success("🎁 Address submitted successfully!");
+      setSubmitted(true);
+    } catch (err) {
+      toast.error(err.message || "❌ Failed to submit address");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div
+      className="center"
+      style={{
+        minHeight: "100vh",
+        width: "100%",
+        position: "relative",
+      }}
+    >
+      <Snow />
+
+      <motion.div
+        className="glass"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        style={{
+          padding: "70px",
+          width: "600px",
+          zIndex: 3,
+          textAlign: "center",
+        }}
+      >
+        <h1 className="h1" style={{ fontSize: 40 }}>
+          🏠 Submit Your Delivery Address
+        </h1>
+
+        <p
+          style={{
+            marginTop: 10,
+            marginBottom: 32,
+            fontSize: 18,
+            opacity: 0.9,
+            color: "white",
+          }}
+        >
+          Your Secret Santa gift will be delivered here 🎁
+        </p>
+
+        {!submitted && (
+          <form onSubmit={handleSubmit} className="col">
+            <textarea
+              className="santa-input"
+              placeholder="Enter your full address"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              required
+              rows={4}
+              style={{ resize: "none" }}
+            />
+
+            <motion.button
+              className="santa-btn"
+              type="submit"
+              disabled={loading}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.96 }}
+              style={{ marginTop: 12 }}
+            >
+              {loading ? "Submitting..." : "Submit Address 🎄"}
+            </motion.button>
+          </form>
+        )}
+
+        {/* Success message */}
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            style={{ marginTop: 20 }}
+          >
+            <h2 style={{ color: "var(--gold)", marginBottom: 12 }}>
+              🎉 Address Submitted!
+            </h2>
+            <p style={{ fontSize: 16, opacity: 0.9 }}>
+              You can now wait for the Santa Shuffle ✨
+            </p>
+          </motion.div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\routes\AppRoutes.jsx -----
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+
+import UserDashboard from "../pages/dashboard/UserDashboard";
+import AdminDashboard from "../pages/dashboard/AdminDashboard";
+import MyAssignment from "../pages/participation/MyAssignment";
+import CreateGroup from "../pages/group/CreateGroup";
+import JoinGroup from "../pages/group/JoinGroup";
+import SetWish from "../pages/participation/SetWish";
+import AcknowledgeGift from "../pages/participation/AcknowledgeGift";
+import SubmitAddress from "../pages/participation/SubmitAddress";
+
+import ProtectedLayout from "../components/layout/ProtectedLayout";
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      {/* ✅ Public Routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* ✅ Protected USER Routes */}
+      <Route element={<ProtectedLayout allowedRole="USER" />}>
+        <Route path="/user" element={<UserDashboard />} />
+        <Route path="/create-group" element={<CreateGroup />} />
+        <Route path="/join-group" element={<JoinGroup />} />
+        <Route path="/submit-address" element={<SubmitAddress />} /> ✅
+        <Route path="/set-wish" element={<SetWish />} />
+        <Route path="/my-assignment" element={<MyAssignment />} />
+        <Route path="/acknowledge-gift" element={<AcknowledgeGift />} />
+
+
+      </Route>
+
+      {/* ✅ Protected ADMIN Routes */}
+      <Route element={<ProtectedLayout allowedRole="ADMIN" />}>
+        <Route path="/admin" element={<AdminDashboard />} />
+
+      </Route>
+
+      {/* ✅ Fallback */}
+      <Route path="*" element={<Navigate to="/login" />} />
+    </Routes>
+  );
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\services\admin.service.js -----
+import api from "./api";
+
+/**
+ * ✅ Admin Shuffle Group
+ * POST /admin/shuffle/:groupId
+ */
+export async function shuffleGroup(groupId) {
+  try {
+    const res = await api.post(`/admin/shuffle/${groupId}`);
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to shuffle group";
+    throw new Error(message);
+  }
+}
+// ✅ Admin fetch groups
+export async function getMyGroupsAdmin() {
+  try {
+    const res = await api.get("/admin/my-groups");
+    return res.data;
+  } catch (err) {
+    const msg =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to fetch admin groups";
+    throw new Error(msg);
+  }
+}
+
+
+export default {
+  shuffleGroup,
+  getMyGroupsAdmin,
+};
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\services\api.js -----
+// src/services/api.js
+import axios from "axios";
+import { useAuthStore } from "../store/auth.store"; // read state directly if needed
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE || "http://localhost:4000/api",
+});
+
+/**
+ * Helper: try reading token from several places (localStorage keys + zustand store)
+ */
+function readToken() {
+  try {
+    // 1) common explicit token key
+    const directToken = localStorage.getItem("token");
+    if (directToken) return directToken;
+
+    // 2) legacy / persisted zustand key (your earlier code used this shape)
+    const raw = localStorage.getItem("secret-santa-auth-storage");
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        const token = parsed?.state?.token;
+        if (token) return token;
+      } catch (e) {
+        // ignore parse error
+      }
+    }
+
+    // 3) try another common key if you used a different name
+    const alt = localStorage.getItem("auth");
+    if (alt) {
+      try {
+        const parsedAlt = JSON.parse(alt);
+        if (parsedAlt?.token) return parsedAlt.token;
+      } catch (e) {}
+    }
+
+    // 4) last resort: read directly from zustand store (synchronous)
+    try {
+      const tokenFromStore = useAuthStore.getState()?.token;
+      if (tokenFromStore) return tokenFromStore;
+    } catch (e) {
+      // ignore if importing store fails
+    }
+
+    return null;
+  } catch (err) {
+    console.error("readToken error:", err);
+    return null;
+  }
+}
+
+// Attach token to every request if present
+api.interceptors.request.use(
+  (config) => {
+    const token = readToken();
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Optional: global response handler for 401 -> clear client auth and reload to login
+api.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    const status = err?.response?.status;
+    if (status === 401) {
+      try {
+        // clear persisted auth keys we know about
+        localStorage.removeItem("secret-santa-auth-storage");
+        localStorage.removeItem("token");
+        localStorage.removeItem("auth");
+      } catch (e) {}
+
+      // redirect to login page to ensure fresh login
+      // NOTE: window.location ensures a full reload and clears any stale state
+      window.location.href = "/login";
+    }
+    return Promise.reject(err);
+  }
+);
+
+export default api;
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\services\auth.service.js -----
+import api from "./api";
+
+export const registerUser = async (data) => {
+  const res = await api.post("/auth/register", data);
+  return res.data;
+};
+
+export const loginUser = async (data) => {
+  const res = await api.post("/auth/login", data);
+  return res.data; // { token, role }
+};
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\services\group.service.js -----
+// src/services/group.service.js
+import api from "./api";
+
+/**
+ * CREATE GROUP
+ * Accepts a plain string `name`
+ */
+export async function createGroup(name) {
+  try {
+    const res = await api.post("/group/create", { name }); // { name: "My Group" }
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to create group";
+    throw new Error(message);
+  }
+}
+
+/**
+ * JOIN GROUP
+ * Accepts a plain string `joinCode`
+ */
+export async function joinGroup(joinCode) {
+  try {
+    // send { joinCode: "ABC123" } where joinCode is a string
+    const res = await api.post("/group/join", { joinCode });
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to join group";
+    throw new Error(message);
+  }
+}
+
+export default {
+  createGroup,
+  joinGroup,
+};
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\services\user.service.js -----
+import api from "./api";
+
+// ✅ Fetch all groups of logged-in user
+export async function getMyGroups() {
+  try {
+    const res = await api.get('/user/my-groups');
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to fetch groups";
+    throw new Error(message);
+  }
+}
+
+/**
+ * ✅ Submit address
+ */
+export async function submitAddress(groupId, payload) {
+  try {
+    const res = await api.post(`/user/submit-address/${groupId}`, payload);
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to submit address";
+    throw new Error(message);
+  }
+}
+
+/**
+ * ✅ Set wish (recipient only)
+ */
+export async function setWish(groupId, payload) {
+  try {
+    const res = await api.post(`/user/set-wish/${groupId}`, payload);
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to set wish";
+    throw new Error(message);
+  }
+}
+
+/**
+ * ✅ My Assignment (Santa only)
+ */
+export async function getMyAssignment(groupId) {
+  try {
+    const res = await api.get(`/user/my-assignment/${groupId}`);
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "You are not assigned as a Santa";
+    throw new Error(message);
+  }
+}
+
+/**
+ * ✅ ACKNOWLEDGE GIFT (Santa marks gift as sent)
+ */
+export async function acknowledgeGift(groupId) {
+  try {
+    const res = await api.post(`/user/acknowledge/${groupId}`);
+    return res.data;
+  } catch (err) {
+    const message =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to acknowledge gift";
+    throw new Error(message);
+  }
+}
+
+export default {
+  submitAddress,
+  setWish,
+  getMyAssignment,
+  acknowledgeGift,
+};
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\store\auth.store.js -----
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+
+/**
+ * ✅ Persistent Auth Store
+ * Stores token + role in localStorage
+ * Clears group store on logout
+ */
+export const useAuthStore = create(
+  persist(
+    (set) => ({
+      token: null,
+      role: null,
+
+      // ✅ Login: save to state + localStorage
+      login: (token, role) => {
+        set({ token, role });
+      },
+
+      // ✅ Logout: clear everything (auth + group)
+      logout: () => {
+        set({ token: null, role: null });
+
+        // ✅ Also clear persisted group store
+        localStorage.removeItem("secret-santa-group-storage");
+      },
+    }),
+    {
+      name: "secret-santa-auth-storage", // ✅ key in localStorage
+    }
+  )
+);
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\store\group.store.js -----
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+
+export const useGroupStore = create(
+  persist(
+    (set) => ({
+      groups: [],
+      activeGroupId: null,
+
+      setGroups: (groups) =>
+        set({
+          groups,
+          activeGroupId: groups.length ? (groups[0]._id || groups[0].id) : null,
+        }),
+
+      setActiveGroup: (groupId) => set({ activeGroupId: groupId }),
+
+      addGroup: (group) =>
+        set((state) => ({
+          groups: [...state.groups, group],
+          activeGroupId: group._id || group.id,
+        })),
+
+      clearGroup: () =>
+        set({
+          groups: [],
+          activeGroupId: null,
+        }),
+    }),
+    {
+      name: "group-storage", // ✅ persisted in localStorage
+    }
+  )
+);
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\AnimatedButton.scss -----
+.animated-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-md);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #031022;
+  box-shadow: 0 8px 30px rgba(58, 86, 255, 0.12);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transform-origin:center;
+}
+
+.animated-btn .btn-glow {
+  position: absolute;
+  left: -40%;
+  top: -40%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.12), transparent 25%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\animations.scss -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\FancyInput.scss -----
+.fancy-input {
+  position: relative;
+  width: 100%;
+  input {
+    width: 100%;
+    padding: 16px 14px;
+    background: transparent;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #eaf6f0;
+    outline: none;
+    font-size: var(--fs-md);
+    &:focus { border-color: var(--accent); }
+  }
+  label {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    pointer-events: none;
+    transition: transform 0.12s ease, font-size 0.12s ease;
+    color: var(--muted);
+  }
+  input:focus + label,
+  input:not(:placeholder-shown) + label,
+  input[value]:not([value=""]) + label {
+    transform: translateY(-26px);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .focus-ring {
+    position:absolute;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    top: -6px;
+    border-radius: 12px;
+    pointer-events: none;
+  }
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\FloatingCard.scss -----
+.floating-card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    left: -30%;
+    top: -10%;
+    width: 70%;
+    height: 200%;
+    background: linear-gradient(120deg, rgba(122,92,255,0.12), rgba(56,229,169,0.08));
+    transform: rotate(-20deg);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\global.scss -----
+@use "./variables.scss";
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  background: linear-gradient(
+    180deg,
+    #2b5876 0%,     /* soft winter blue */
+    #4e9fd1 50%,    /* sky blue */
+    #a8d8ff 100%    /* bright festive bottom */
+  );
+  color: var(--text-main);
+}
+
+/* Soft festive snow texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255,255,255,0.25) 1px,
+    transparent 1px
+  );
+  background-size: 50px 50px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Headings */
+.h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+}
+
+.h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.22),
+    rgba(255,255,255,0.12)
+  );
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* Layout helpers */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* ❄️ Snow effect */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: blur(0.6px);
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\santa-button.scss -----
+.santa-btn {
+  position: relative;
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--santa-red), var(--pine-green));
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.santa-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.36);
+}
+
+.santa-btn::after {
+  content: "🎁";
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  font-size: 18px;
+  transform: translate(0, 0);
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\santa-input.scss -----
+.santa-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: white;
+  outline: none;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  font-size: 15px;
+}
+
+.santa-input::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+.santa-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 6px 24px rgba(244,211,94,0.06);
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\styles\variables.scss -----
+:root {
+  /* Backgrounds */
+  --bg-main: linear-gradient(180deg, #0b1c2d 0%, #122b3f 100%);
+  --bg-snow: rgba(255, 255, 255, 0.08);
+
+  /* Christmas Colors */
+  --santa-red: #e63946;
+  --pine-green: #1f7a63;
+  --gold: #f4d35e;
+  --snow-white: #f8f9fa;
+
+  /* Text */
+  --text-main: #ffffff;
+  --text-muted: #cfd8dc;
+
+  /* Status */
+  --success: #2ec4b6;
+  --danger: #ef476f;
+
+  /* Shadows */
+  --soft-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+}
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\utils\token.js -----
+
+
+
+----- FILE: D:\Personal\Secret_Santa_Frontend\secret-santa-frontend\src\utils\validators.js -----
+
+
+

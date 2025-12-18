@@ -1,0 +1,28 @@
+.animated-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-md);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #031022;
+  box-shadow: 0 8px 30px rgba(58, 86, 255, 0.12);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transform-origin:center;
+}
+
+.animated-btn .btn-glow {
+  position: absolute;
+  left: -40%;
+  top: -40%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.12), transparent 25%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
